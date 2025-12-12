@@ -11,6 +11,9 @@ from isaaclab.utils import configclass
 
 from . import ackermann_actions, rc_car_actions
 
+from wheeledlab_tasks.config_loader import load_config
+CONFIG = load_config()
+    
 @configclass
 class AckermannActionCfg(ActionTermCfg):
     """Configuration for the Ackermann steering action term.
@@ -64,4 +67,8 @@ class RCCarRWDActionCfg(AckermannActionCfg):
 @configclass
 class RCCar4WDActionCfg(AckermannActionCfg):
 
-    class_type: type[ActionTerm] = rc_car_actions.RCCar4WDAction
+    if CONFIG['env_config']['INCREMENTAL_MODE']:
+        class_type: type[ActionTerm] = rc_car_actions.RCCar4WDIncrementalAction
+    else:
+        class_type: type[ActionTerm] = rc_car_actions.RCCar4WDAction
+

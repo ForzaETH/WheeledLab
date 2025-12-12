@@ -67,8 +67,8 @@ class InitialPoseCfg:
 @configclass
 class VisualTerrainImporterCfg(TerrainImporterCfg):
     # map generation parameters
-    row_spacing = 0.5
-    col_spacing = 0.5
+    row_spacing = 0.10
+    col_spacing = 0.10
     spacing = (row_spacing, col_spacing)
 
     num_rows = 500
@@ -87,24 +87,6 @@ class VisualTerrainImporterCfg(TerrainImporterCfg):
     # num walkers for each sub group
     num_walkers = 1
 
-    ####################################
-    # Debugging map
-    # num_rows = 100
-    # num_cols = 100
-    # map_size = (num_rows, num_cols)
-
-    # # environments are generated in a grid
-    # env_num_rows = 20
-    # env_num_cols = 20
-    # env_size = (env_num_rows, env_num_cols)
-
-    # # sub group size
-    # group_num_rows = 5
-    # group_num_cols = 5 
-    # sub_group_size = (group_num_rows, group_num_cols)
-    # # num walkers for each sub group
-    # num_walkers = 1
-    ####################################
 
     # whether to sample colors
     color_sampling = False
@@ -412,9 +394,10 @@ class VisualTerminationsCfg:
 class MushrVisualRLEnvCfg(ManagerBasedRLEnvCfg):
     """Configuration for the cartpole environment."""
 
+    
     seed: int = 42
     num_envs: int = 1024
-    env_spacing: float = 0.
+    env_spacing: float = 12
 
     # Reset config
     events: VisualEventsCfg = VisualEventsCfg()

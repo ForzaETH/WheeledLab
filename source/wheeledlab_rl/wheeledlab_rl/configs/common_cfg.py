@@ -15,18 +15,18 @@ class LogConfig:
     '''
     logs_dir: str = WHEELEDLAB_RL_LOGS_DIR              # Directory for creating logs (if log_dir is not provided)
     no_log: bool = False                                # Disable logging
-    log_every: int = 10                                 # Log every n updates
+    log_every: int = 50                                 # Log every n updates
     video: bool = True                                  # Record videos during training
-    video_length: int = 500                             # Length of the recorded video (in steps)
-    video_interval: int = 5000                          # Interval between video recordings (in steps)
+    video_length: int = 300                             # Length of the recorded video (in steps)
+    video_interval: int = 500                           # Interval between video recordings (in steps)
     no_checkpoints: bool = False                        # Disable saving checkpoints
-    checkpoint_every: int = 1000                        # Save checkpoint every n updates
+    checkpoint_every: int = 100                          # Save checkpoint every n updates
     no_wandb: bool = False                              # Disable wandb logging
     wandb_project: str = "WheeledLab"                   # Wandb project name
     test_mode: bool = False                             # Test mode (disable logging, wandb, video, checkpoints). Overrides other flags
     model_save_dirname: str = "models"                  # Path to save the model under log_dir
     video_resolution: tuple[int, int] = (1280, 720)     # Resolution of the recorded video, Width x Height
-    video_crf: int = 30                                 # Constant Rate Factor for video compression
+    video_crf: int = 25                                 # Constant Rate Factor for video compression
     run_name: str = f"run-{random.randint(0, 1e7)}"     # Name of the run
 
     @property
@@ -44,16 +44,19 @@ class TrainConfig:
     ''' Configuration for training '''
     seed: int = 0                       # Seed used for the environment
     device: str = "cuda:0"              # Device to use
-    load_run: Optional[str] = None      # Load a previously trained model
+    load_run: Optional[str] = None    # Load a previously trained model
     load_run_checkpoint: int = 0        # Load a specific checkpoint from a previously trained model
-
+    # load_run: Optional[str] = "OVERTAKE_ITA_MT_fast_mincurv"      # Load a previously trained model
+    # load_run_checkpoint: int = 500       # Load a
+    
     log: LogConfig = LogConfig()
 
 @configclass
 class EnvSetup:
     num_envs: int = 1024                # Number of environments to simulate
+    env_spacing: int = 0                # Spacing between environments
     task_name: str = MISSING            # Name of the task
-
+    
 @configclass
 class AgentSetup:
     # TODO: Is this necessary?

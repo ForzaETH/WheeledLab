@@ -1,6 +1,19 @@
 from isaaclab.actuators import ImplicitActuatorCfg, DCMotorCfg
+# from isaaclab.actuators import ActuatorNetMLPCfg, ActuatorNetMLPModCfg
 
 ## HOUND actuator config
+THROTTLE_DCMOTOR_CFG = DCMotorCfg(
+        joint_names_expr=[".*throttle"],
+        saturation_effort=1.05,
+        # effort_limit=0.25,
+        effort_limit=0.28,
+        velocity_limit=450.,
+        stiffness=0,
+        damping=1000.,
+        friction=0.0,
+    )
+
+
 HOUND_ACTUATOR_CFG = {
     "steering_joints": ImplicitActuatorCfg(
         joint_names_expr= ["front_left_wheel_steer", "front_right_wheel_steer"],
@@ -13,12 +26,13 @@ HOUND_ACTUATOR_CFG = {
     "throttle_joints": DCMotorCfg(
         joint_names_expr=[".*throttle"],
         saturation_effort=1.05,
-        effort_limit=0.25,
+        # effort_limit=0.25,
+        effort_limit=0.28,
         velocity_limit=450.,
         stiffness=0,
         damping=1000.,
         friction=0.0,
-    ),
+    )
 }
 
 HOUND_SUS_ACTUATOR_CFG = { # 4WD
@@ -39,7 +53,7 @@ HOUND_SUS_2WD_ACTUATOR_CFG = {
     "suspension": HOUND_SUS_ACTUATOR_CFG["suspension"],
     "throttle_joints": HOUND_SUS_ACTUATOR_CFG["throttle_joints"].replace(
         joint_names_expr=["back_.*throttle"],
-        effort_limit=0.5, # More torque for two wheel drive
+        effort_limit=0.6, # More torque for two wheel drive
     ),
     "passive_joints": ImplicitActuatorCfg(
         joint_names_expr=["front_.*throttle"],
